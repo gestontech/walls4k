@@ -16,7 +16,7 @@ jobs:
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Installer les dépendances
         run: npm install
@@ -24,7 +24,17 @@ jobs:
       - name: Installer EAS CLI
         run: npm install --global eas-cli
 
-      - name: Compiler AAB
+      - name: Vérifier la connexion Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas whoami
+
+      - name: Initialiser le projet Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas init --account geston01 --non-interactive
+
+      - name: Compiler AAB Android
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: eas build --platform android --profile production --non-interactive
