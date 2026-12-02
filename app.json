@@ -22,11 +22,11 @@
     },
     "android": {
       "package": "online.gestontech.walls4k",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#080b16"
       },
-      "versionCode": 1,
       "blockedPermissions": [
         "android.permission.READ_MEDIA_VIDEO",
         "android.permission.READ_EXTERNAL_STORAGE"
