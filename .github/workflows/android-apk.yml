@@ -21,9 +21,11 @@ jobs:
       - name: Installer les dépendances
         run: npm install
 
-      - name: Configurer EAS
-        run: npm install --global eas-cli
-
+      - name: Vérifier la connexion Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas whoami
+        
       - name: Compiler APK
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
