@@ -1,0 +1,46 @@
+
+name: CI - Walls 4K
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Vérification du projet
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Vérifier les fichiers obligatoires
+        run: |
+          test -f App.js
+          test -f package.json
+          test -f app.json
+          test -f eas.json
+          test -f LICENSE
+          test -f assets/icon.png
+          test -f assets/adaptive-icon.png
+
+      - name: Vérifier les fichiers JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('app.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('eas.json'))"
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Vérifier Expo
+        run: npx expo-doctor
