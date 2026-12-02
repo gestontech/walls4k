@@ -1,0 +1,30 @@
+
+name: Android - APK de test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Construire APK Android
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Configurer EAS
+        run: npm install --global eas-cli
+
+      - name: Compiler APK
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas build --platform android --profile preview --non-interactive
