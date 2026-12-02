@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "Walls 4K",
@@ -26,7 +27,6 @@
         "backgroundColor": "#080b16"
       },
       "versionCode": 1,
-      "targetSdkVersion": 36,
       "blockedPermissions": [
         "android.permission.READ_MEDIA_VIDEO",
         "android.permission.READ_EXTERNAL_STORAGE"
