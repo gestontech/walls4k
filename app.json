@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Walls 4K",
+    "slug": "walls4k",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#080b16"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "online.gestontech.walls4k",
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "Walls 4K enregistre les fonds d’écran dans votre photothèque."
+      }
+    },
+    "android": {
+      "package": "online.gestontech.walls4k",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#080b16"
+      },
+      "versionCode": 1,
+      "minSdkVersion": 24,
+      "compileSdkVersion": 36,
+      "targetSdkVersion": 36,
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Walls 4K utilise l’accès aux photos uniquement pour enregistrer les fonds d’écran que vous choisissez.",
+          "savePhotosPermission": "Walls 4K enregistre les fonds d’écran dans votre photothèque.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
+    ],
+    "extra": {}
+  }
+}

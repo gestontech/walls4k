@@ -44,3 +44,8 @@ Le champ `projectId` dans `app.json` doit être remplacé par celui généré pa
 - Les fonds fournis sont des compositions graphiques procédurales, pas une collection de photos externes.
 - L'animation est un aperçu vivant dans l'application. Cette première version n'installe pas automatiquement un Live Wallpaper système : Android demande un service natif de fond animé, et iOS demande un média Live Photo compatible et une action de l'utilisateur.
 - Le bouton d'enregistrement sauvegarde une image fixe de haute résolution dans la photothèque.
+
+## MIT license and F-Droid preparation
+The application source is licensed under MIT; see `LICENSE`. F-Droid preparation metadata and Fastlane store listings (French and English) are included under `fdroid/` and `fastlane/`.
+
+F-Droid submission is **not ready yet**: this managed Expo project does not currently include a native Gradle Android project or a verified reproducible offline build recipe. The YAML file is a template, not a validated F-Droid build definition. See `fdroid/README-FR.md`.

@@ -1,0 +1,13 @@
+ 
+      Politique de confidentialité — Walls 4K 
+ body{font:16px/1.65 system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#202638}h1,h2{line-height:1.2}a{color:#5b43c8}   
+ Politique de confidentialité — Walls 4K   Dernière mise à jour : 2 décembre 2026  
+ Walls 4K est une application mobile de fonds d’écran. Cette politique décrit les données utilisées par l’application. 
+ Données collectées  Dans cette version, Walls 4K ne demande pas de création de compte, ne collecte pas de données personnelles sur un serveur, n’intègre pas de publicité, d’outil d’analyse ou de suivi publicitaire. Les recherches et favoris sont utilisés localement dans l’application et ne sont pas transmis à un serveur. 
+ Accès aux photos  Lorsque vous choisissez d’enregistrer un fond d’écran, l’application utilise la permission système nécessaire pour ajouter l’image à la photothèque de votre appareil. L’application ne parcourt pas et ne téléverse pas vos photos personnelles. L’image exportée est générée localement. 
+ Partage avec des tiers  Cette version ne vend ni ne partage de données personnelles avec des tiers. 
+ Conservation et suppression  Les préférences locales sont conservées sur votre appareil. La désinstallation de l’application supprime les données locales gérées par l’application. Vous pouvez révoquer l’autorisation photo dans les réglages de votre appareil. 
+ Enfants  Cette application n’est pas conçue spécifiquement pour collecter des données auprès d’enfants. Elle ne propose ni compte ni collecte de données personnelles. 
+ Sécurité  Aucune donnée personnelle n’est envoyée à un serveur par cette version. L’accès aux fonctionnalités système est soumis aux autorisations Android ou iOS. 
+ Contact  Pour toute question concernant cette politique :  gestontech@gmail.com . 
+  
