@@ -1,0 +1,43 @@
+
+name: F-Droid - Contrôle préparatoire
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Vérifier les métadonnées F-Droid
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier la licence
+        run: |
+          test -f LICENSE
+          grep -q "MIT License" LICENSE
+
+      - name: Vérifier les métadonnées
+        run: |
+          test -f fdroid/README-FR.md
+          test -f fdroid/metadata/online.gestontech.walls4k.yml.example
+          grep -q "License: MIT" fdroid/metadata/online.gestontech.walls4k.yml.example
+
+      - name: Vérifier les informations du projet
+        run: |
+          test -f package.json
+          test -f app.json
+          grep -q '"license": "MIT"' package.json
+
+      - name: Signaler l'état de la compilation native
+        run: |
+          if [ -f android/gradlew ] && [ -f android/app/build.gradle ]; then
+            echo "Projet Android natif détecté."
+          else
+            echo "::warning::Projet Android Gradle absent. Walls 4K n'est pas encore prêt pour une compilation F-Droid."
+          fi
