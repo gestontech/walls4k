@@ -1,0 +1,38 @@
+
+name: Google Play - Test interne
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    name: Envoyer sur Google Play
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer EAS CLI
+        run: npm install --global eas-cli
+
+      - name: Préparer la clé Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > google-service-account.json
+          test -s google-service-account.json
+
+      - name: Soumettre le dernier AAB
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas submit --platform android --profile production --latest --non-interactive
+
+      - name: Supprimer la clé
+        if: always()
+        run: rm -f google-service-account.json
