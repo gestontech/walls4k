@@ -26,7 +26,6 @@
         "backgroundColor": "#080b16"
       },
       "versionCode": 1,
-      "compileSdkVersion": 36,
       "targetSdkVersion": 36,
       "blockedPermissions": [
         "android.permission.READ_MEDIA_VIDEO",
