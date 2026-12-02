@@ -1,0 +1,28 @@
+# TEMPLATE ONLY — complete and submit this file in fdroiddata/metadata/
+# Do not submit until the source repository is public and the Android build
+# can be reproduced offline by F-Droid's build server.
+Categories:
+  - Wallpaper
+License: MIT
+AuthorName: Geston
+Name: Walls 4K
+Summary: Fonds d’écran graphiques 4K générés localement
+Description: |
+  Découvrez des fonds d’écran graphiques générés directement sur votre appareil.
+  Parcourez les catégories, recherchez des créations, ajoutez vos favoris et
+  exportez une image en haute résolution vers votre photothèque.
+  .
+WebSite: https://github.com/gestontech
+SourceCode: https://github.com/gestontech
+IssueTracker: https://github.com/gestontech
+
+# À compléter dans fdroiddata après création du dépôt public dédié :
+# RepoType: git
+# Repo: https://github.com/OWNER/REPOSITORY
+# Builds:
+#   - versionName: 1.0.0
+#     versionCode: 1
+#     commit: TAG_OR_COMMIT_HASH
+#     subdir: android
+#     gradle: yes
+#     output: app/build/outputs/apk/release/app-release-unsigned.apk
