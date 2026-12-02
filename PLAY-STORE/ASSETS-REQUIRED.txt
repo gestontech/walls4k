@@ -1,0 +1,6 @@
+Éléments graphiques à fournir dans Play Console :
+- Icône d'application : PNG 512 × 512 px (assets/icon.png à contrôler/redimensionner si nécessaire).
+- Image de présentation (feature graphic) : 1024 × 500 px.
+- Captures d'écran téléphone : au moins 2 captures pertinentes, recommandation 4 à 8.
+- Captures tablette si prise en charge tablette activée (sinon retirer supportsTablet).
+Ne pas utiliser de maquettes trompeuses : les captures doivent provenir de l'application réelle.
