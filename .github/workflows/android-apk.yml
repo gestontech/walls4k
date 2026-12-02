@@ -29,6 +29,11 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: eas whoami
 
+      - name: Initialiser le projet Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas init --account geston01 --non-interactive
+
       - name: Compiler APK Android
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
