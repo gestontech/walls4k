@@ -15,7 +15,7 @@
     "submit:android:internal": "eas submit --platform android --profile production --latest"
   },
   "dependencies": {
-    "expo": "~54.0.0",
+    "expo": "~58.1.0",
     "expo-status-bar": "~3.0.8",
     "expo-linear-gradient": "~15.0.7",
     "expo-media-library": "~18.2.0",
