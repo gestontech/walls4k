@@ -1,0 +1,38 @@
+name: Générer le dossier Android natif
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-android:
+    name: Générer android/ et l'ajouter au dépôt
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Aligner les versions sur le SDK Expo
+        run: npx expo install --fix
+
+      - name: Générer le projet Android natif
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Ajouter android/ au dépôt
+        run: |
+          git checkout -- .gitignore || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f android
+          git commit -m "Ajout du projet Android natif pour F-Droid" || echo "Rien à valider"
+          git push
