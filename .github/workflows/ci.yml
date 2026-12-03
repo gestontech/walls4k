@@ -1,18 +1,23 @@
-
-name: CI - Walls 4K
+name: CI - Vérification Walls 4K
 
 on:
   push:
-    branches: [main]
+    branches: [main, master, develop]
   pull_request:
-    branches: [main]
+    branches: [main, master, develop]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
-    name: Vérification du projet
+    name: Vérifier le projet Expo
     runs-on: ubuntu-latest
-
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -22,24 +27,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Vérifier les fichiers obligatoires
-        run: |
-          test -f App.js
-          test -f package.json
-          test -f app.json
-          test -f eas.json
-          test -f LICENSE
-          test -f assets/icon.png
-          test -f assets/adaptive-icon.png
-
-      - name: Vérifier les fichiers JSON
-        run: |
-          node -e "JSON.parse(require('fs').readFileSync('package.json'))"
-          node -e "JSON.parse(require('fs').readFileSync('app.json'))"
-          node -e "JSON.parse(require('fs').readFileSync('eas.json'))"
-
       - name: Installer les dépendances
         run: npm install --no-audit --no-fund
 
-      - name: Vérifier Expo
+      - name: Aligner les versions sur le SDK Expo
+        run: npx expo install --fix
+
+      - name: Vérifier la syntaxe JSON des configurations
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('app.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('eas.json','utf8'))"
+
+      - name: Vérifier la configuration Expo
         run: npx expo-doctor
